@@ -2,3 +2,5 @@ inputs/*.txt
 */result
 
 */.idea
+
+.direnv
