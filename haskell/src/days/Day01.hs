@@ -1,11 +1,9 @@
-{-# LANGUAGE InstanceSigs #-}
-
 module Day01 (Day01) where
 
 import Base (Day (..))
+import Data.List (sortOn)
 import Data.Map (Map)
 import qualified Data.Map as Map
-import Data.List (sortOn)
 
 data Day01
 
@@ -30,13 +28,15 @@ parse = Data . map read . lines
 
 -- ### Part 1 ###
 
-getCounts :: Ord a => [a] -> Map a Integer
+type Count = Integer
+
+getCounts :: (Ord a) => [a] -> Map a Count
 getCounts = Map.fromListWith (+) . map (,1)
 
-sortedCounts :: Map a Integer -> [(a, Integer)]
+sortedCounts :: Map a Count -> [(a, Count)]
 sortedCounts = sortOn (negate . snd) . Map.toList
 
 -- ### Part 2 ###
 
-sortedCountsRev :: Map a Integer -> [(a, Integer)]
+sortedCountsRev :: Map a Count -> [(a, Count)]
 sortedCountsRev = sortOn snd . Map.toList
