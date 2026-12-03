@@ -1,8 +1,9 @@
 {-# LANGUAGE LambdaCase #-}
+{-# LANGUAGE MultilineStrings #-}
 
 module Day03 (Day03) where
 
-import Base (Day (..))
+import Base (Day (..), TestCase (..), testCaseP1, testCaseP2)
 import Data.Array (Array)
 import qualified Data.Array.IArray as A
 import Data.Maybe (listToMaybe)
@@ -20,6 +21,9 @@ instance Day Day03 where
   part1 = countSquares
   part2 :: Data -> Integer
   part2 = countOffSquares
+
+  testCases :: [TestCase]
+  testCases = tests
 
 -- ### Parsing ###
 
@@ -85,3 +89,180 @@ isOffSquare (Data arr) (sx, sy) (x, y) = hasTopLeft && hasTopRight && hasBottomL
     hasTopRight = isPresent (x + sx, y + sy)
     hasBottomLeft = isPresent (x + sy, y - sx)
     hasBottomRight = isPresent (x + sx + sy, y - sx + sy)
+
+-- ### Tests ###
+
+tests :: [TestCase]
+tests =
+  [ testCaseP1
+      """
+      #...#
+      .....
+      .....
+      .....
+      #...#
+      """
+      1,
+    testCaseP1
+      """
+      .#..#
+      .....
+      .....
+      .#..#
+      .....
+      """
+      1,
+    testCaseP1
+      """
+      .....
+      .....
+      .##..
+      .##..
+      .....
+      """
+      1,
+    testCaseP1
+      """
+      #.###
+      .##.#
+      ##.##
+      .#.#.
+      .##.#
+      """
+      1,
+    testCaseP1
+      """
+      #..#
+      .##.
+      .##.
+      #..#
+      """
+      2,
+    testCaseP1
+      """
+      #...#
+      .....
+      ..#.#
+      .....
+      #.#.#
+      """
+      2,
+    testCaseP1
+      """
+      #...#..
+      .......
+      ..#...#
+      .......
+      #...#..
+      .......
+      ..#...#
+      """
+      2,
+    testCaseP1
+      """
+      .##..
+      .##.#
+      .....
+      #.##.
+      ..##.
+      """
+      2,
+    testCaseP1
+      """
+      #.#.#
+      .....
+      #.#.#
+      .....
+      #.#.#
+      """
+      5,
+    testCaseP1
+      """
+      #####
+      #####
+      #####
+      #####
+      #####
+      """
+      30,
+    testCaseP2
+      """
+      #...#
+      .....
+      .....
+      .....
+      #...#
+      """
+      1,
+    testCaseP2
+      """
+      .#...
+      ....#
+      .....
+      #....
+      ...#.
+      """
+      1,
+    testCaseP2
+      """
+      ..#..
+      .....
+      #...#
+      .....
+      ..#..
+      """
+      1,
+    testCaseP2
+      """
+      ....#..
+      .......
+      #......
+      .......
+      ......#
+      .......
+      ..#....
+      """
+      1,
+    testCaseP2
+      """
+      #..#..#
+      .......
+      .......
+      #..#..#
+      .......
+      .......
+      #..#..#
+      """
+      6,
+    testCaseP2
+      """
+      ..#....
+      ....#..
+      .#....#
+      ...#...
+      #....#.
+      ..#....
+      ....#..
+      """
+      6,
+    testCaseP2
+      """
+      #.###
+      .##.#
+      ##.##
+      .#.#.
+      .##.#
+      """
+      5,
+    testCaseP2
+      """
+      #######
+      #######
+      #######
+      #######
+      #######
+      #######
+      #######
+      """
+      196
+  ]

@@ -1,6 +1,8 @@
+{-# LANGUAGE MultilineStrings #-}
+
 module Day02 (Day02) where
 
-import Base (Day (..))
+import Base (Day (..), TestCase, testCaseP1, testCaseP2)
 import Data.List (sortOn)
 
 data Day02
@@ -16,6 +18,8 @@ instance Day Day02 where
   part1 (Data xs) = toInteger $ totalColourDistance xs
   part2 :: Data -> Integer
   part2 (Data xs) = toInteger . totalColourDistance . sortOn maxSortOrder $ xs
+  testCases :: [TestCase]
+  testCases = tests
 
 -- ### Parsing ###
 
@@ -70,3 +74,19 @@ totalColourDistance =
 
 maxSortOrder :: Colour -> Int
 maxSortOrder = (6 -) . (`mod` 6) . (+ 5) . colourToOffset
+
+-- ### Tests ###
+
+tests :: [TestCase]
+tests =
+  [
+    testCaseP1 "obbvb" 16,
+    testCaseP1 "roygbv" 11,
+    testCaseP1 "vbgyor" 30,
+    testCaseP1 "vvvvvv" 35,
+
+    testCaseP2 "rybryb" 32,
+    testCaseP2 "vrvbvg" 33,
+    testCaseP2 "groovyyoyo" 55,
+    testCaseP2 "roygbvroygbvroygbv" 103
+  ]

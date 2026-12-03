@@ -38,7 +38,7 @@ benchDay = do
   input <- readInputFile @a
   let parsed = (parseInput @a) input
 
-  let groupName = "day" ++ show (dayNumber @a)
+  let groupName = ("day" ++) . pad . show $ (dayNumber @a)
 
   pure $
     bgroup
@@ -47,3 +47,7 @@ benchDay = do
         bench "part1" $ nf (part1 @a) parsed,
         bench "part2" $ nf (part2 @a) parsed
       ]
+
+pad :: String -> String
+pad [c] = ['0', c]
+pad cs = cs

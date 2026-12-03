@@ -1,7 +1,37 @@
-module Base (Day (..), readInputFile, fromRight', number) where
+module Base
+  ( Day (..),
+    TestCase (..),
+    testCase,
+    testCaseP1,
+    testCaseP2,
+    readInputFile,
+    fromRight',
+    number,
+  )
+where
 
-import Text.Parsec (Parsec, many, digit)
 import Data.Char (digitToInt)
+import Text.Parsec (Parsec, digit, many)
+
+data TestCase = TestCase
+  { input :: String,
+    part1Result :: Maybe Integer,
+    part2Result :: Maybe Integer
+  }
+
+testCase :: String -> Integer -> Integer -> TestCase
+testCase i p1 p2 =
+  TestCase
+    { input = i,
+      part1Result = Just p1,
+      part2Result = Just p2
+    }
+
+testCaseP1 :: String -> Integer -> TestCase
+testCaseP1 i p1 = TestCase {input = i, part1Result = Just p1, part2Result = Nothing}
+
+testCaseP2 :: String -> Integer -> TestCase
+testCaseP2 i p2 = TestCase {input = i, part1Result = Nothing, part2Result = Just p2}
 
 class Day a where
   type ParsedData a
@@ -10,6 +40,9 @@ class Day a where
   parseInput :: String -> ParsedData a
   part1 :: ParsedData a -> Integer
   part2 :: ParsedData a -> Integer
+
+  testCases :: [TestCase]
+  testCases = []
 
 readInputFile :: forall a. (Day a) => IO String
 readInputFile = readFile fileName
