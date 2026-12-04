@@ -8,6 +8,7 @@ import Data.Maybe (listToMaybe)
 import Day01 (Day01)
 import Day02 (Day02)
 import Day03 (Day03)
+import Day04 (Day04)
 import Day05 (Day05)
 import Day06 (Day06)
 import Day07 (Day07)
@@ -33,6 +34,7 @@ runDayN :: Int -> IO ()
 runDayN 1 = runDay @Day01
 runDayN 2 = runDay @Day02
 runDayN 3 = runDay @Day03
+runDayN 4 = runDay @Day04
 runDayN 5 = runDay @Day05
 runDayN 6 = runDay @Day06
 runDayN 7 = runDay @Day07
