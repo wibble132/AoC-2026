@@ -1,0 +1,53 @@
+src/days/Day04.hs:14:41: warning: [GHC-38856] [-Wunused-imports]
+    The import of ‘traceShow’ from module ‘Debug.Trace’ is redundant
+   |
+14 | import Debug.Trace (trace, traceShowId, traceShow)
+   |                                         ^^^^^^^^^
+
+src/days/Day04.hs:88:5: warning: [GHC-40910] [-Wunused-local-binds]
+    Defined but not used: ‘n’
+   |
+88 |     n = length inputLine
+   |     ^
+
+src/days/Day04.hs:90:5: warning: [GHC-40910] [-Wunused-local-binds]
+    Defined but not used: ‘inputArray’
+   |
+90 |     inputArray = (A.listArray @Array) (0, n - 1) inputLine
+   |     ^^^^^^^^^^
+
+src/days/Day04.hs:93:5: warning: [GHC-40910] [-Wunused-local-binds]
+    Defined but not used: ‘inputArrayC’
+   |
+93 |     inputArrayC = A.listArray (0, n - 1) . map colourToValue $ inputLine
+   |     ^^^^^^^^^^^
+
+src/days/Day04.hs:95:5: warning: [GHC-40910] [-Wunused-local-binds]
+    Defined but not used: ‘fftRes’
+   |
+95 |     fftRes = dft inputArrayC
+   |     ^^^^^^
+
+src/days/Day04.hs:99:5: warning: [GHC-40910] [-Wunused-local-binds]
+    Defined but not used: ‘a’
+   |
+99 |     a = A.genArray ((Red, 0), (Violet, n - 1)) (\(c, i) -> inputArray A.! i == Just c)
+   |     ^
+
+src/days/Day04.hs:103:5: warning: [GHC-40910] [-Wunused-local-binds]
+    Defined but not used: ‘b’
+    |
+103 |     b = A.genArray ((Red, 0), (Violet, n - 1)) (\(c, i) -> let bi = inputArray A.! i in isJust bi && bi /= Just c)
+    |     ^
+
+src/days/Day04.hs:106:6: warning: [GHC-40910] [-Wunused-local-binds]
+    Defined but not used: ‘conflicts’
+    |
+106 |     !conflicts =
+    |      ^^^^^^^^^
+
+[Red,Orange,Yellow,Green,Blue,Violet]
+[Red,Orange,Yellow,Green,Blue,Violet]
+aoc2026: Uncaught exception ghc-internal:GHC.Internal.Exception.ErrorCall:
+
+Error in array index

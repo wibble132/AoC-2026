@@ -29,6 +29,10 @@
             # shower.source = inputs.shower; # Override shower to a custom source path
           };
           settings = {
+            fft = {
+              libraryPkgconfigDepends = [ pkgs.fftw pkgs.fftwFloat ];
+            };
+
             #  aeson = {
             #    check = false;
             #  };
@@ -42,6 +46,11 @@
             # Programs you want to make available in the shell.
             # Default programs can be disabled by setting to 'null'
             tools = hp: { fourmolu = hp.fourmolu; };
+
+            mkShellArgs = {
+              nativeBuildInputs = [ pkgs.pkg-config ];
+              buildInputs = [ pkgs.fftw pkgs.fftwFloat ];
+            };
 
             # Check that haskell-language-server works
             hlsCheck.enable = true; # Requires sandbox to be disabled
