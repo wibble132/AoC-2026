@@ -29,10 +29,6 @@
             # shower.source = inputs.shower; # Override shower to a custom source path
           };
           settings = {
-            fft = {
-              libraryPkgconfigDepends = [ pkgs.fftw pkgs.fftwFloat ];
-            };
-
             #  aeson = {
             #    check = false;
             #  };
@@ -49,7 +45,6 @@
 
             mkShellArgs = {
               nativeBuildInputs = [ pkgs.pkg-config ];
-              buildInputs = [ pkgs.fftw pkgs.fftwFloat ];
             };
 
             # Check that haskell-language-server works

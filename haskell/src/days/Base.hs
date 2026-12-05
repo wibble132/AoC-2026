@@ -4,6 +4,7 @@ module Base
     testCase,
     testCaseP1,
     testCaseP2,
+    simpleTest,
     readInputFile,
     fromRight',
     number,
@@ -13,11 +14,16 @@ where
 import Data.Char (digitToInt)
 import Text.Parsec (Parsec, digit, many)
 
-data TestCase = TestCase
-  { input :: String,
-    part1Result :: Maybe Integer,
-    part2Result :: Maybe Integer
-  }
+data TestCase
+  = TestCase
+      { input :: String,
+        part1Result :: Maybe Integer,
+        part2Result :: Maybe Integer
+      }
+  | SimpleTest
+      { result :: Integer,
+        expected :: Integer
+      }
 
 testCase :: String -> Integer -> Integer -> TestCase
 testCase i p1 p2 =
@@ -32,6 +38,13 @@ testCaseP1 i p1 = TestCase {input = i, part1Result = Just p1, part2Result = Noth
 
 testCaseP2 :: String -> Integer -> TestCase
 testCaseP2 i p2 = TestCase {input = i, part1Result = Nothing, part2Result = Just p2}
+
+simpleTest :: Integer -> Integer -> TestCase
+simpleTest r e =
+  SimpleTest
+    { result = r,
+      expected = e
+    }
 
 class Day a where
   type ParsedData a

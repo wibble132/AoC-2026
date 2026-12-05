@@ -51,7 +51,7 @@ testDay = do
   putStrLn ""
 
 runTestCase :: forall a. (Day a) => TestCase -> Integer -> IO ()
-runTestCase tc n = do
+runTestCase tc@(TC.TestCase {}) n = do
   putStrLn $ "Running case " ++ show n
   let input = TC.input tc
   let parsed = (parseInput @a) input
@@ -71,5 +71,15 @@ runTestCase tc n = do
       case res == expected of
         True -> putStrLn $ "Correct part 2: " ++ show res
         False -> putStrLn $ "ERROR: wrong part 2. Expected " ++ show expected ++ " but got " ++ show res ++ "."
+
+  putStrLn ""
+runTestCase tc@(TC.SimpleTest {}) n = do
+  putStrLn $ "Running case " ++ show n
+
+  let res = TC.result tc
+  let expt = TC.expected tc
+  case res == expt of
+    True -> putStrLn $ "Correct simple test: " ++ show res ++ "."
+    False -> putStrLn $ "Error simple test. Expected " ++ show expt ++ " but got " ++ show res ++ "."
 
   putStrLn ""
