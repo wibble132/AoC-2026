@@ -39,11 +39,11 @@ testCaseP1 i p1 = TestCase {input = i, part1Result = Just p1, part2Result = Noth
 testCaseP2 :: String -> Integer -> TestCase
 testCaseP2 i p2 = TestCase {input = i, part1Result = Nothing, part2Result = Just p2}
 
-simpleTest :: Integer -> Integer -> TestCase
+simpleTest :: Integral t => t -> t -> TestCase
 simpleTest r e =
   SimpleTest
-    { result = r,
-      expected = e
+    { result = toInteger r,
+      expected = toInteger e
     }
 
 class Day a where

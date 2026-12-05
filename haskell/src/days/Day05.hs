@@ -1,13 +1,11 @@
-{-# LANGUAGE BangPatterns #-}
-
 module Day05 (Day05) where
 
 import Base (Day (..), TestCase, fromRight', simpleTest, testCase)
 import Control.Applicative ((<|>))
 import Data.Char (digitToInt)
 import Data.Functor ((<&>))
-import Data.Set (Set)
-import qualified Data.Set as S
+import Data.IntSet (IntSet)
+import qualified Data.IntSet as IS
 import Text.Parsec (Parsec, char, digit, eof, newline, optional, runParser, sepBy, string)
 
 data Day05
@@ -22,9 +20,9 @@ instance Day Day05 where
   part1 :: Data -> Integer
   -- 1. too low due to not applying [0->7] on 0
   -- 2. correct
-  part1 (Data bs) = sum . applyButtons3Times $ bs
+  part1 (Data bs) = toInteger . sum . IS.toList . applyButtons3Times $ bs
   part2 :: Data -> Integer
-  part2 (Data bs) = sum . applyButtonsAll $ bs
+  part2 (Data bs) = toInteger . sum . IS.toList . applyButtonsAll $ bs
   testCases :: [TestCase]
   testCases = tests
 
@@ -67,26 +65,23 @@ parseButton = do
 
 -- ### Part 1 ###
 
-digitToInteger :: Char -> Integer
-digitToInteger = toInteger . digitToInt
-
-applyButton :: Button -> Integer -> Integer
-applyButton (Append d) = (+ digitToInteger d) . (* 10)
-applyButton (Multiply d) = (* digitToInteger d)
-applyButton (Divide d) = (`div` digitToInteger d)
-applyButton (Convert d d') = convertDigit (digitToInteger d) (digitToInteger d')
+applyButton :: Button -> Int -> Int
+applyButton (Append d) = (+ digitToInt d) . (* 10)
+applyButton (Multiply d) = (* digitToInt d)
+applyButton (Divide d) = (`div` digitToInt d)
+applyButton (Convert d d') = convertDigit (digitToInt d) (digitToInt d')
 applyButton Octal = convertOctal
 applyButton Backspace = (`div` 10)
 
-convertDigit :: Integer -> Integer -> (Integer -> Integer)
+convertDigit :: Int -> Int -> (Int -> Int)
 convertDigit 0 d' 0 = d'
 convertDigit d d' n = (digitDiff * digitMask n) + n
   where
-    digitDiff :: Integer
+    digitDiff :: Int
     digitDiff = d' - d
 
     -- Given e.g. d=2 and  25332252, returns 10001101
-    digitMask :: (Integer -> Integer)
+    digitMask :: (Int -> Int)
     digitMask = go 1
       where
         go _ 0 = 0
@@ -96,48 +91,45 @@ convertDigit d d' n = (digitDiff * digitMask n) + n
           where
             rest = go (mult * 10) (n' `div` 10)
 
-convertOctal :: Integer -> Integer
+convertOctal :: Int -> Int
 convertOctal 0 = 0
 convertOctal n = m + 10 * convertOctal d
   where
     (d, m) = n `divMod` 8
 
-applyButtons :: [Button] -> Set Integer -> Set Integer
-applyButtons bs s = S.fromList . concatMap (\b -> map (applyButton b) (S.elems s)) $ bs
+applyButtons :: [Button] -> IntSet -> IntSet
+applyButtons bs s = IS.unions $ map (\b -> IS.map (applyButton b) s) bs
 
-applyButtons3Times :: [Button] -> Set Integer
+applyButtons3Times :: [Button] -> IntSet
 applyButtons3Times bs = a3
   where
     ap = applyButtons bs
-    a1 = ap $ S.singleton 0
-    a2 = ap a1 `S.union` a1
-    a3 = ap a2 `S.union` a2
+    a1 = ap $ IS.singleton 0
+    a2 = ap a1 `IS.union` a1
+    a3 = ap a2 `IS.union` a2
 
 -- ### Part 2 ###
 
-applyButtonClamped :: Button -> Integer -> Integer
+applyButtonClamped :: Button -> Int -> Int
 applyButtonClamped b n = case applyButton b n of
   n' | n' < 10000 -> n'
   _ -> n
 
-applyButtonsClamped :: [Button] -> Set Integer -> Set Integer
+applyButtonsClamped :: [Button] -> IntSet -> IntSet
 applyButtonsClamped bs s =
-  S.fromList
-    . concatMap
-      ( \b ->
-          map (applyButtonClamped b) (S.elems s)
-      )
-    $ bs
+  IS.unions $
+    map
+      (\b -> IS.map (applyButtonClamped b) s)
+      bs
 
-applyButtonsAll :: [Button] -> Set Integer
-applyButtonsAll bs = doStep $ S.singleton 0
+applyButtonsAll :: [Button] -> IntSet
+applyButtonsAll bs = doStep IS.empty (IS.singleton 0)
   where
-    doStep s
-      | ls == S.size s' = s'
-      | otherwise = doStep s'
+    doStep s sNew
+      | sNew `IS.isSubsetOf` s = s
+      | otherwise = doStep (s `IS.union` sNew) sNext
       where
-        !ls = S.size s
-        s' = applyButtonsClamped bs s
+        sNext = applyButtonsClamped bs sNew
 
 -- ### Tests ###
 
